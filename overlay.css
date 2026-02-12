@@ -1,0 +1,167 @@
+/* ============================================
+   YouTube AI Translator - Overlay Styles
+   ============================================ */
+
+#yt-ai-translator-overlay {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+  width: 90%;
+  max-width: 800px;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+#yt-ai-translator-overlay.hidden {
+  opacity: 0;
+}
+
+.yt-ai-sub-translated {
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding: 8px 18px;
+  border-radius: 6px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  max-width: 100%;
+  word-wrap: break-word;
+  letter-spacing: 0.2px;
+}
+
+.yt-ai-sub-original {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  font-style: italic;
+}
+
+/* Control button injected near YT player controls */
+#yt-ai-translate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  opacity: 0.8;
+  height: 36px;
+}
+
+#yt-ai-translate-btn:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#yt-ai-translate-btn.active {
+  color: #f87171;
+  opacity: 1;
+}
+
+#yt-ai-translate-btn .btn-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+#yt-ai-translate-btn .btn-label {
+  font-size: 12px;
+}
+
+/* Loading indicator */
+.yt-ai-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  color: #94a3b8;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 6px;
+}
+
+.yt-ai-loading .spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #f87171;
+  border-radius: 50%;
+  animation: yt-ai-spin 0.6s linear infinite;
+}
+
+@keyframes yt-ai-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Dubbing indicator */
+.yt-ai-dubbing-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+  position: relative;
+}
+
+.yt-ai-dubbing-icon::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  width: 6px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 1px;
+}
+
+.yt-ai-dubbing-icon::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 4px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 6px 0 6px 6px;
+  border-color: transparent transparent transparent rgba(255, 255, 255, 0.7);
+}
+
+.dubbing-active .yt-ai-dubbing-icon {
+  animation: yt-ai-pulse 1s ease-in-out infinite;
+}
+
+.dubbing-active .yt-ai-sub-translated {
+  border-left: 3px solid #f87171;
+  padding-left: 15px;
+}
+
+@keyframes yt-ai-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Error message */
+.yt-ai-error {
+  display: inline-block;
+  background: rgba(127, 29, 29, 0.9);
+  color: #fca5a5;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  padding: 8px 18px;
+  border-radius: 6px;
+}
